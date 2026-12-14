@@ -1,26 +1,46 @@
-# finagent-intelligence-platform
+# FinAgent | Financial Intelligence Platform
 
-**Implementation status:** An executable, standard-library-only domain baseline with automated unit-test source. This is not yet a deployed application or a benchmarked production platform.
+**A traceable financial-analysis foundation for consistent metrics, source provenance and analyst-reviewed business insights.**
 
-## Architecture
+![FinAgent | Financial Intelligence Platform — architecture overview](docs/overview.svg)
 
-- [Architecture and customer acceptance criteria](docs/architecture.md)
-- [Typed domain logic](src/core.py)
-- [Unit tests](tests/test_core.py)
+> **Engineering status:** Implemented and testable domain-level baseline. The banner depicts the intended workflow; API, external tool integrations, model-training pipelines and production deployment are not claimed unless explicitly implemented.
 
-## Reproduce
+## At a glance
 
-Requires Python 3.10+; no third-party packages.
+- Decimal-safe operating-margin calculations
+- Currency and reporting-period validation
+- Source-linked calculation results
+- Explicit rejection of non-finite and malformed financial amounts
+
+## How it works
+
+```mermaid
+flowchart LR
+ A["Metric ingestion"] --> B["Validate period and units"]
+ B --> C["Calculate in Decimal"]
+ C --> D["Analyst-reviewed result"]
+```
+
+## Implementation
+
+| Layer | Technology | Status |
+|---|---|---|
+| Domain core | Python 3.10+ standard library | Implemented in [src/core.py](src/core.py) |
+| Domain tests | Python unittest | Source included in [tests/test_core.py](tests/test_core.py) |
+| Architecture and delivery plan | Mermaid and written ADR-style documentation | [Architecture](docs/architecture.md) |
+
+### Run locally
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Next engineering milestones
+## Next milestones
 
-1. Introduce typed API adapters without coupling core logic to infrastructure.
-2. Extend integration tests to cover failure handling, multi-tenancy and authorization.
-3. Add evaluation fixtures and measurable acceptance thresholds.
-4. Run sandbox and gated pilot evaluations before considering production rollout.
+1. Introduce FastAPI or service adapters without coupling business rules to transport.
+2. Add mocked integration contracts, observability, policy versioning and negative-path integration tests.
+3. Benchmark on held-out synthetic or appropriately licensed data, reporting actual results and known limitations.
+4. Harden security and conduct staged validation before any real-world deployment.
 
-**Data and safety:** examples must use synthetic or appropriately licensed data; no secrets, patient records, customer credentials or sensitive financial data. See [LICENSE](LICENSE) for source rights.
+**Safety & IP:** Do not store credentials or sensitive customer / patient / financial records. Original code is all-rights-reserved ([LICENSE](LICENSE)).
