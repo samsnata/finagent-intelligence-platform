@@ -1,5 +1,8 @@
 # FinAgent | Financial Intelligence Platform
 
+![finagent-intelligence-platform portfolio hero graphic](docs/hero.svg)
+
+
 **A traceable financial-analysis foundation for consistent metrics, source provenance and analyst-reviewed business insights.**
 
 ![FinAgent | Financial Intelligence Platform — architecture overview](docs/overview.svg)
