@@ -1,0 +1,1 @@
+Auditable financial analysis prototype featuring Decimal-safe metrics, source provenance, input validation, and a testable Python architecture.
